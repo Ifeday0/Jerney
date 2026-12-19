@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: jerney
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/Ifeday0/Jerney.git
+    targetRevision: main
+    path: helm/jerney
+
+    helm:
+      valueFiles:
+        - values.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: jerney
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

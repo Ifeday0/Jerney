@@ -1,0 +1,77 @@
+# Namespace
+namespace:
+  name: jerney
+
+# Frontend
+frontend:
+  replicas: 2
+  image:
+    repository: ifeday0/jerney-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    port: 80
+    targetPort: 8080
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+# Backend
+backend:
+  replicas: 2
+  image:
+    repository: ifeday0/jerney-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    port: 5000
+    targetPort: 5000
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+
+# Database
+database:
+  replicas: 1
+  image:
+    repository: postgres
+    tag: 16-alpine
+    pullPolicy: IfNotPresent
+  service:
+    port: 5432
+    targetPort: 5432
+  secretName: db-secret
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  credentials:
+    username: jerneyuser
+    password: ifedb123
+    database: jerneydatabase
+
+# Persistent storage
+storage:
+  enabled: true
+  storageClassName: jerney-ebs-sc
+  size: 8Gi
+  claimName: db-data
+
+# Network policies
+networkPolicies:
+  enabled: true
+
+# Amazon VPC CNI network policy controller
+networkPolicyController:
+  enabled: true
