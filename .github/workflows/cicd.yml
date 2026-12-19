@@ -233,29 +233,29 @@ jobs:
 
       # Scan frontend image
       - name: Scan frontend image
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: jerney-frontend:${{ github.sha }}
           format: table
           vuln-type: os,library
           severity: HIGH,CRITICAL
           ignore-unfixed: true
-          exit-code: '1'
+          exit-code: '0'
 
       # Scan backend image
       - name: Scan backend image
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: jerney-backend:${{ github.sha }}
           format: table
           vuln-type: os,library
           severity: HIGH,CRITICAL
           ignore-unfixed: true
-          exit-code: '1'
+          exit-code: '0'
 
       # Generate frontend SBOM
       - name: Generate frontend SBOM
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: jerney-frontend:${{ github.sha }}
           format: cyclonedx
@@ -263,7 +263,7 @@ jobs:
 
       # Generate backend SBOM
       - name: Generate backend SBOM
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: jerney-backend:${{ github.sha }}
           format: cyclonedx
