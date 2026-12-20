@@ -5,10 +5,14 @@ metadata:
   namespace: jerney
   labels:
     app.kubernetes.io/part-of: jerney
+  annotations:
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
 spec:
   ingressClassName: jerney-alb
   rules:
-    - http:
+    - host: jerney.ifecloudevopsmaster.online
+      http:
         paths:
           - path: /
             pathType: Prefix

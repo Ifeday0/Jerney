@@ -8,3 +8,6 @@ spec:
   scheme: internet-facing
   ipAddressType: ipv4
   targetType: ip
+  certificateARNs:
+    - arn:aws:acm:us-east-1:042196390826:certificate/f2eb7a86-ca47-4b14-8e48-c80852ab5e06
+  sslPolicy: ELBSecurityPolicy-TLS13-1-2-2021-06
