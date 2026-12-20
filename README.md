@@ -26,6 +26,7 @@ A Gen-Z vibe blog platform built with a 3-tier architecture — React frontend, 
 - 💬 Comment on posts
 - 🎨 Gen-Z dark UI with glassmorphism and gradients
 
+
 ## 🏗️ Architecture
 
 ```
