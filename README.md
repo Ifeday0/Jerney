@@ -16,6 +16,7 @@ A Gen-Z vibe blog platform built with a 3-tier architecture — React frontend, 
 > git checkout devops
 > ```
 
+
 ---
 
 ## ✨ Features
@@ -25,6 +26,8 @@ A Gen-Z vibe blog platform built with a 3-tier architecture — React frontend, 
 - 🗑️ Delete posts you're not feeling anymore
 - 💬 Comment on posts
 - 🎨 Gen-Z dark UI with glassmorphism and gradients
+
+
 
 
 ## 🏗️ Architecture
