@@ -266,6 +266,12 @@ spec:
             capabilities:
               drop:
                 - ALL
+              add:
+                - CHOWN
+                - FOWNER
+                - DAC_OVERRIDE
+                - SETUID
+                - SETGID
           volumeMounts:
             - name: db-data
               mountPath: /var/lib/postgresql/data
