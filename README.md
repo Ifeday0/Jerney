@@ -6,6 +6,7 @@ A Gen-Z vibe blog platform built with a 3-tier architecture — React frontend, 
 ![Tech Stack](https://img.shields.io/badge/Node.js-20-339933?style=flat-square&logo=node.js)
 ![Tech Stack](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql)
 
+
 ---
 
 > [!IMPORTANT]
