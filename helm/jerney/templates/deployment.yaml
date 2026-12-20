@@ -216,7 +216,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: {{ .Values.database.secretName }}
-                  key: POSTGRES_USER
+                  key: POSTGRES_USER    
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -227,6 +227,9 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.database.secretName }}
                   key: POSTGRES_DB
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+
           resources:
             requests:
               cpu: {{ .Values.database.resources.requests.cpu }}
@@ -266,6 +269,12 @@ spec:
             capabilities:
               drop:
                 - ALL
+              add:
+                - CHOWN
+                - FOWNER
+                - DAC_OVERRIDE
+                - SETUID
+                - SETGID
           volumeMounts:
             - name: db-data
               mountPath: /var/lib/postgresql/data
