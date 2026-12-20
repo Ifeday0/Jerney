@@ -6,7 +6,7 @@ frontend:
   replicas: 2
   image:
     repository: ifeday0/jerney-frontend
-    tag: 4de7f99a5e8c2bc06bdb50b6bf0879cc9be4ea8a
+    tag: 65984edb40e603f42eb5bafcb4099f8fc4567b66
     pullPolicy: IfNotPresent
   service:
     port: 80
@@ -23,7 +23,7 @@ backend:
   replicas: 2
   image:
     repository: ifeday0/jerney-backend
-    tag: 4de7f99a5e8c2bc06bdb50b6bf0879cc9be4ea8a
+    tag: 65984edb40e603f42eb5bafcb4099f8fc4567b66
     pullPolicy: IfNotPresent
   service:
     port: 5000
