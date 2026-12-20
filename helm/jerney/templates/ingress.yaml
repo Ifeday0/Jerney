@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jerney-ingress
+  namespace: jerney
+  labels:
+    app.kubernetes.io/part-of: jerney
+spec:
+  ingressClassName: jerney-alb
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jerney-frontend
+                port:
+                  number: 80

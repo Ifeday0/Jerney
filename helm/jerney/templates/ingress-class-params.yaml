@@ -1,0 +1,10 @@
+apiVersion: eks.amazonaws.com/v1
+kind: IngressClassParams
+metadata:
+  name: jerney-alb-params
+  labels:
+    app.kubernetes.io/part-of: jerney
+spec:
+  scheme: internet-facing
+  ipAddressType: ipv4
+  targetType: ip
