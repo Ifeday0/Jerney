@@ -46,7 +46,15 @@ module "eks" {
   cluster_name    = var.cluster_name
   cluster_version = var.cluster_version
 
-  # Auto Mode — EKS manages node groups, kube-proxy, CoreDNS, etc.
+  cluster_addons = {
+    metrics-server = {
+      addon_version = "v0.9.1-eksbuild.4"
+
+      resolve_conflicts_on_create = "OVERWRITE"
+      resolve_conflicts_on_update = "PRESERVE"
+    }
+  }
+
   cluster_compute_config = {
     enabled    = true
     node_pools = ["general-purpose", "system"]

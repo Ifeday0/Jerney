@@ -1,0 +1,132 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: monitoring
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://prometheus-community.github.io/helm-charts
+    chart: kube-prometheus-stack
+    targetRevision: 96.9.1
+    helm:
+      releaseName: monitoring
+      values: |
+        defaultRules:
+          create: true
+
+        prometheus:
+          prometheusSpec:
+            replicas: 1
+            retention: 7d
+            retentionSize: "8GB"
+
+            resources:
+              requests:
+                cpu: 300m
+                memory: 768Mi
+              limits:
+                cpu: "1"
+                memory: 1536Mi
+
+            storageSpec:
+              volumeClaimTemplate:
+                spec:
+                  storageClassName: jerney-ebs-sc
+                  accessModes:
+                    - ReadWriteOnce
+                  resources:
+                    requests:
+                      storage: 10Gi
+
+        alertmanager:
+          alertmanagerSpec:
+            replicas: 1
+
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+              limits:
+                cpu: 300m
+                memory: 256Mi
+
+            storage:
+              volumeClaimTemplate:
+                spec:
+                  storageClassName: jerney-ebs-sc
+                  accessModes:
+                    - ReadWriteOnce
+                  resources:
+                    requests:
+                      storage: 2Gi
+
+        grafana:
+          enabled: true
+          replicas: 1
+
+          admin:
+            existingSecret: grafana-admin
+            userKey: admin-user
+            passwordKey: admin-password
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+          persistence:
+            enabled: true
+            storageClassName: jerney-ebs-sc
+            accessModes:
+              - ReadWriteOnce
+            size: 5Gi
+
+          service:
+            type: ClusterIP
+
+          ingress:
+            enabled: false
+
+        prometheusOperator:
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+
+        kube-state-metrics:
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+
+        prometheus-node-exporter:
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
