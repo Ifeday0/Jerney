@@ -11,7 +11,7 @@
 
 Jerney is a three-tier application deployed to **Amazon EKS with EKS Auto Mode**. This project demonstrates an end-to-end DevSecOps workflow: infrastructure provisioning with Terraform, container builds, automated security checks, Kubernetes deployment with Helm, GitOps delivery through Argo CD, HTTPS ingress, persistent storage, and monitoring.
 
-**Live application:** [https://jerney.ifecloudevopsmaster.online](https://jerney.ifecloudevopsmaster.online)
+![alt text](<screenshots/Application accessed securely via https.png>)
 
 ## 📌 Project at a glance
 
@@ -178,7 +178,7 @@ The Kubernetes resources are packaged in the `helm/jerney` chart. Argo CD uses t
 
 ## 🌐 Public access and HTTPS
 
-The application is available at **[jerney.ifecloudevopsmaster.online](https://jerney.ifecloudevopsmaster.online)**.
+The application was made available at **[https://jerney.ifecloudevopsmaster.online]**.
 
 Traffic follows this path:
 
@@ -300,12 +300,14 @@ Run Terraform commands from the repository's Terraform working directory and rev
 
 A few implementation issues required attention across the application and platform:
 
-- **Frontend connectivity:** Nginx, container, probe, and Service target ports had to align. Nginx listens on `8080`, while the Kubernetes Service exposes port `80`.
 - **PostgreSQL security context:** A blanket capability restriction interfered with the official image's initialization. The container needed a limited set of capabilities for directory setup before dropping privileges.
-- **Persistent volume initialization:** PostgreSQL initialization encountered the filesystem's `lost+found` directory. Setting `PGDATA` to a dedicated subdirectory resolved the conflict.
+
+![alt text](<screenshots/investigating application pods crashloopbackoof.png>)
+
+![alt text](<screenshots/error correted and pods running.png>)
+
 - **Metrics API:** `kubectl top` required the EKS managed Metrics Server add-on. Metrics Server serves current resource metrics; Prometheus provides historical time-series monitoring.
 - **Cluster capacity:** The monitoring stack introduced additional resource requests, and EKS Auto Mode provisioned further node capacity to schedule workloads.
-- **CI workflow loop prevention:** Ignoring Helm values-only commits prevents unnecessary CI reruns, while Argo CD continues to deploy the changed desired state.
 - **HTTPS ingress:** DNS, ACM certificate validation, IngressClass settings, ALB configuration, Service port, and target port all had to agree.
 
 ## 🗂️ Repository layout
@@ -314,12 +316,13 @@ A few implementation issues required attention across the application and platfo
 Jerney/
 ├── .github/workflows/       # GitHub Actions CI workflow
 ├── argocd/                  # Application and monitoring Argo CD apps
+├── ingress/                 # Application ingress
 ├── deploy/                  # Local setup and validation script
 ├── helm/jerney/             # Application Helm chart
 ├── terraform/               # AWS infrastructure as code
 ├── frontend/                # React + Vite application
 ├── backend/                 # Node.js API
-├── database/                # Database initialization assets, if maintained here
+├── screenshots/
 └── README.md
 ```
 
@@ -341,3 +344,48 @@ Add repository-relative paths or hosted links when the demonstration recordings 
 Jerney brings together infrastructure automation, containerization, Kubernetes orchestration, DevSecOps checks, GitOps delivery, persistent storage, secure ingress, and monitoring in one AWS-based implementation.
 
 **Code → GitHub Actions → Security checks and image build → Docker Hub → Helm update → Argo CD → Amazon EKS → AWS ALB and HTTPS → Prometheus and Grafana**
+
+## 📊 Screenshots
+
+![alt text](<screenshots/terraform resources created.png>)
+
+![alt text](<screenshots/EKS created.png>)
+
+![alt text](<screenshots/Updating local kubenetes config.png>)
+
+![alt text](<screenshots/argocd installed.png>)
+
+![alt text](<screenshots/argocd application created.png>)
+
+![alt text](<screenshots/ingress application added.png>)
+
+![alt text](<screenshots/configured HTTP & HTTPS Listners.png>)
+
+![alt text](<screenshots/configured HTTP & HTTPS Listners2.png>)
+
+![alt text](<screenshots/listeners and rules.png>)
+
+![alt text](<screenshots/Application accessed securely via https.png>)
+
+![alt text](<screenshots/terraform resources created.png>)
+
+![alt text](<screenshots/metrics server successfully updated.png>)
+
+![alt text](<screenshots/monitoring stack deployed1.png>)
+
+![alt text](<screenshots/monitoring stack deployed and running.png>)
+
+![alt text](<screenshots/accessing grafana via port forwarding.png>)
+
+![alt text](<screenshots/Grafana accessed.png>)
+
+![alt text](<screenshots/Grafana dashboard accessed.png>)
+
+![alt text](<screenshots/CPU Dashboard.png>)
+
+![alt text](<screenshots/exploring Jerney namespace in Grafana.png>)
+
+
+
+
+
