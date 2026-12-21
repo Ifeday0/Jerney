@@ -48,54 +48,63 @@ flowchart LR
 | Backend | Node.js | Application logic and database access |
 | Database | PostgreSQL 16 | Persistent application data |
 
-## ☁️ AWS infrastructure
+## ☁️ AWS Infrastructure Architecture
 
-Terraform provisions the VPC, subnet and routing layout, EKS cluster, and supporting AWS resources. The VPC spans three Availability Zones, with public and private subnet tiers.
+Terraform provisions the AWS network, EKS cluster, and supporting resources. The environment uses a VPC spanning three Availability Zones, with public and private subnet tiers. The diagram below restores the more detailed infrastructure view from the original README.
 
 ```mermaid
 flowchart TB
-    U["Internet users"] --> DNS["GoDaddy DNS"]
-    DNS --> ALB["Public AWS Application Load Balancer"]
-    ACM["ACM TLS certificate"] -.-> ALB
+    Internet((Internet))
+    DNS["GoDaddy DNS<br/>jerney.ifecloudevopsmaster.online"]
+    ACM["AWS Certificate Manager<br/>Public TLS certificate"]
+    ALB["AWS Application Load Balancer<br/>Internet-facing · HTTPS 443"]
 
-    subgraph AWS["AWS account · us-east-1"]
-      subgraph VPC["VPC · three Availability Zones"]
+    subgraph AWS["AWS Account · us-east-1"]
+      subgraph VPC["Amazon VPC · 3 Availability Zones"]
         IGW["Internet Gateway"]
-        subgraph PUB["Public subnets"]
+        subgraph Public["Public subnets"]
+          NAT["NAT Gateway<br/>Single NAT · cost-conscious dev setup"]
           ALB
-          NAT["NAT Gateway"]
         end
-        subgraph PRIV["Private subnets"]
-          EKS["Amazon EKS control plane"]
-          subgraph AUTO["EKS Auto Mode"]
-            NP["general-purpose and system NodePools"]
-            NODES["Managed EC2 capacity"]
-            WORK["jerney and monitoring workloads"]
+        subgraph Private["Private subnets"]
+          EKS["EKS Control Plane<br/>jerney-eks · Kubernetes 1.36"]
+          subgraph AutoMode["EKS Auto Mode data plane"]
+            NP1["general-purpose NodePool"]
+            NP2["system NodePool"]
+            N1["EC2 worker node(s)<br/>Bottlerocket"]
+            PODS["Kubernetes workloads<br/>jerney + monitoring namespaces"]
           end
-          VOL[("Encrypted EBS gp3 volumes")]
+          EBS[("EBS CSI<br/>Encrypted gp3 volumes")]
         end
       end
+      ECRNOTE["Docker Hub image registry<br/>Images pulled by Kubernetes"]
       CW["CloudWatch control-plane logs"]
     end
 
-    ALB --> WORK
-    EKS --> AUTO
-    NP --> NODES
-    NODES --> WORK
-    WORK --> VOL
-    WORK -->|"Required outbound access"| NAT
+    DNS --> ALB
+    ACM -. "TLS certificate" .-> ALB
+    Internet --> ALB
+    ALB --> PODS
+    EKS --> AutoMode
+    NP1 --> N1
+    NP2 --> N1
+    N1 --> PODS
+    PODS --> EBS
+    PODS -->|"Outbound through NAT as required"| NAT
     NAT --> IGW
     EKS --> CW
+    ECRNOTE -. "Image pull" .-> PODS
 ```
 
 **Infrastructure notes**
 
-- EKS cluster: `jerney-eks`; Kubernetes version recorded in the project configuration: `1.36`.
-- EKS Auto Mode uses `general-purpose` and `system` NodePools to manage compute capacity.
-- Application workloads run in private subnets; the internet-facing ALB is placed in public subnets.
-- A single NAT Gateway is used as a development cost-saving trade-off. It is not a multi-AZ high-availability egress design.
+- The VPC spans three Availability Zones, with public and private subnet tiers.
+- EKS workloads are placed in private subnets; the internet-facing ALB is provisioned in public subnets.
+- A single NAT Gateway is used as a development cost-saving trade-off. A production design with stronger Availability Zone resilience would generally consider a NAT Gateway per AZ or an alternative egress design.
+- EKS Auto Mode uses NodePools to provision and manage compute capacity. The configured `general-purpose` NodePool allows on-demand instances from compute-, general-purpose-, and memory-optimized families, subject to its instance-generation and architecture requirements.
+- The `system` NodePool is enabled as a separate pool for system workloads.
 - Encrypted `gp3` EBS volumes provide persistent storage for PostgreSQL and monitoring components.
-- EKS control-plane logging and Kubernetes Secrets encryption are enabled.
+- The diagram is a logical architecture view, not a literal network topology or a claim that every component is deployed in every Availability Zone.
 
 ## 🔁 CI/CD and GitOps
 
