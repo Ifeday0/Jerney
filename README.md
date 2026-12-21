@@ -353,6 +353,12 @@ Jerney brings together infrastructure automation, containerization, Kubernetes o
 
 ![alt text](<screenshots/Updating local kubenetes config.png>)
 
+![alt text](screenshots/ci.png)
+
+![alt text](screenshots/ci2.png)
+
+![alt text](screenshots/ci3.png)
+
 ![alt text](<screenshots/argocd installed.png>)
 
 ![alt text](<screenshots/argocd application created.png>)
