@@ -373,8 +373,6 @@ Jerney brings together infrastructure automation, containerization, Kubernetes o
 
 ![alt text](<screenshots/Application accessed securely via https.png>)
 
-![alt text](<screenshots/terraform resources created.png>)
-
 ![alt text](<screenshots/metrics server successfully updated.png>)
 
 ![alt text](<screenshots/monitoring stack deployed1.png>)

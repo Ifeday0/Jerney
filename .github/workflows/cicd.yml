@@ -1,12 +1,12 @@
 name: Jerney CI/CD Pipeline
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - 'helm/jerney/values.yaml'
-      - '**.md'
+  #push:
+    #branches:
+      #- main
+    #paths-ignore:
+     # - 'helm/jerney/values.yaml'
+     # - '**.md'
 
   pull_request:
     branches:
