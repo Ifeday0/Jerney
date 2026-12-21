@@ -313,7 +313,7 @@ jobs:
 
 
   # ==========================================
-  # 7. UPDATE KUBERNETES MANIFESTS
+  # 7. UPDATE HELM VALUES WITH NEW IMAGE TAGS
   # ==========================================
   update-helm-values:
     name: Update Helm Image Tags
