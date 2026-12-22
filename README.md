@@ -330,7 +330,17 @@ This is a high-level view of the project areas; check the repository for the exa
 
 ## 🎥 Demonstrations
 
-Add repository-relative paths or hosted links when the demonstration recordings are ready.
+### 1. Infrastructure
+[Infrastructure Demo](https://github.com/user-attachments/assets/fd7c3151-4103-4e4c-9674-95cd07dc4370)
+
+### 2. Continuous Integration (CI)
+[CI Pipeline Demo](https://github.com/user-attachments/assets/98f67031-5a2a-467f-b4d9-6fff5ceecd64)
+
+### 3. Continuous Deployment (CD)
+[Argo CD GitOps Demo](https://github.com/user-attachments/assets/b52967d7-8ce2-4312-8120-bace7afd510f)
+
+### 4. Monitoring & Observability
+[Monitoring Demo](https://github.com/user-attachments/assets/be5f4895-58cd-4d0b-9150-d4ea626fc8a9)
 
 | Demonstration | What it covers |
 |---|---|
