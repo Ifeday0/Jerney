@@ -8,9 +8,9 @@ on:
      # - 'helm/jerney/values.yaml'
      # - '**.md'
 
-  pull_request:
-    branches:
-      - main
+  #pull_request:
+    #branches:
+     # - main
 
   workflow_dispatch:
 
